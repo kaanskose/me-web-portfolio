@@ -29,7 +29,7 @@ $sql = "SELECT * FROM service_orders ORDER BY id DESC";
 // 3. Sorguyu çalıştırıp dönen tüm satırları bir dizi (array) olarak $orders değişkenine kaydediyoruz
 $stmt = $db->query($sql);
 $orders = $stmt->fetchAll(PDO::FETCH_ASSOC);
-?> #ddd
+?> 
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -41,21 +41,57 @@ $orders = $stmt->fetchAll(PDO::FETCH_ASSOC);
 <body style="background-color: var(--bg-color);">
     
     <div id="services" style="padding-top: 40px;">
-        <h2>Gelen Siparişler (Admin Kontrol Merkezi)</h2>
-        
-        <!-- Verileri göstereceğimiz temel tablo -->
-        <table style="width: 100%; max-width: 900px; margin: 30px auto; background: var(--card-bg); padding: 20px; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
-            <thead>
-                <tr style="text-align: left; border-bottom: 2px solid #ddd;">
-                    <th style="padding: 10px;">ID</th>
-                    <th style="padding: 10px;">Müşteri</th>
-                    <th style="padding: 10px;">Şirket/Proje</th>
-                    <th style="padding: 10px;">Şablon</th>
-                    <th style="padding: 10px;">Durum</th>
-                    <th style="padding: 10px;">İşlemler</th>
-                </tr>
-            </thead>
-            <tbody>
+<h1>Gelen Siparişler (Admin Kontrol Merkezi)</h1>
+
+<!-- TABLO İSKELETİ BAŞLANGICI -->
+<table style="width: 100%; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border-collapse: collapse; margin-top: 20px;">
+    
+    <!-- Tablo Başlıkları -->
+    <thead>
+        <tr style="border-bottom: 2px solid #ddd; text-align: left;">
+            <th style="padding: 12px;">ID</th>
+            <th style="padding: 12px;">Müşteri</th>
+            <th style="padding: 12px;">Şirket/Proje</th>
+            <th style="padding: 12px;">Şablon</th>
+            <th style="padding: 12px;">Durum</th>
+            <th style="padding: 12px;">İşlemler</th>
+        </tr>
+    </thead>
+    
+    <!-- Tablo Verileri (Döngü) -->
+    <tbody>
+        <?php foreach($orders as $order): ?>
+        <tr style="border-bottom: 1px solid #eee;">
+            
+            <td style="padding: 12px;"><?php echo $order['id']; ?></td>
+            
+            <td style="padding: 12px;">
+                <strong><?php echo $order['customer_name']; ?></strong><br>
+                <span style="color: #666; font-size: 0.9em;"><?php echo $order['customer_email']; ?></span>
+            </td>
+            
+            <td style="padding: 12px;"><?php echo $order['company_name']; ?></td>
+            
+            <!-- Hata veren kısmı 'null coalescing' (??) operatörü ile güvene aldık -->
+            <td style="padding: 12px;"><?php echo $order['template_name'] ?? '-'; ?></td>
+            
+            <td style="padding: 12px;">
+                <strong><?php echo $order['status']; ?></strong>
+            </td>
+            
+            <!-- Butonlar -->
+            <td style="padding: 12px;">
+                <a href="approve_payment.php?id=<?php echo $order['id']; ?>" style="background-color: #28a745; color: white; padding: 6px 12px; text-decoration: none; border-radius: 4px; font-weight: bold;">Onayla</a>
+                
+                <a href="reject_payment.php?id=<?php echo $order['id']; ?>" style="background-color: #dc3545; color: white; padding: 6px 12px; text-decoration: none; border-radius: 4px; font-weight: bold; margin-left: 5px;">Reddet</a>
+            </td>
+            
+        </tr>
+        <?php endforeach; ?>
+    </tbody>
+    
+</table>
+<!-- TABLO İSKELETİ BİTİŞİ -->
                 
              <tbody>
                 <?php foreach($orders as $order): ?>
