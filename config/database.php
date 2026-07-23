@@ -1,10 +1,10 @@
 <?php 
 
 // 1. Veri tabanı bilgilerini tanımlıyoruz
-$host ="localhost";
-$dbname = "service-platform";
-$username = "root";
-$password = "";
+$host ="sql110.infinityfree.com";
+$dbname = "if0_42483127_XXX";
+$username = "if0_42483127";
+$password = "Ksk374374";
 
 // 2. Bağlantıyı Denme ve Hata Yakalama Blokları
 try {
